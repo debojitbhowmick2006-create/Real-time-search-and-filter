@@ -122,8 +122,7 @@ showUsers(user);
 let timeout;
 const inp = document.querySelector(".inp");
 inp.addEventListener("input", function(){
-    // let noUser = document.createElement("h3");
-    clearTimeout(timeout);
+    clearTimeout(timeout); //Debouncer
     timeout = setTimeout(() => {
     let newUser = user.filter((user)=>{
         return user.name.trim().toLowerCase().includes(inp.value.trim().toLowerCase());
